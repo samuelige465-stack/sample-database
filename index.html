@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>REGISTER YOUR INFORMATION</title>
+    <style>
+        :root{--a:#7c5cff;--b:#00d4ff;--p:#ff4fd8;--good:#2ee59d;--bad:#ff5c7a;--text:#f3f1ff;--muted:#a9a3d6;--glass:rgba(255,255,255,.07);--line:rgba(255,255,255,.14)}
+        *{box-sizing:border-box}
+        ::selection{background:var(--a);color:#fff}
+        html{min-height:100%;background:linear-gradient(135deg,#0f0c29,#302b63,#24243e,#0f0c29);background-size:300% 300%;animation:bgShift 18s ease infinite}
+        body{margin:0;min-height:100vh;padding:40px 16px 90px;font-family:"Segoe UI",system-ui,sans-serif;color:var(--text);overflow-x:hidden}
+        .bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+        .bg i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;animation:float 14s ease-in-out infinite}
+        .bg i:nth-child(1){width:340px;height:340px;background:var(--a);top:-80px;left:-60px}
+        .bg i:nth-child(2){width:300px;height:300px;background:var(--b);bottom:-80px;right:-40px;animation-delay:-5s}
+        .bg i:nth-child(3){width:220px;height:220px;background:var(--p);top:45%;left:60%;animation-delay:-9s}
+        main{max-width:460px;margin:0 auto}
+        header{text-align:center;margin-bottom:28px;animation:drop .8s cubic-bezier(.2,.8,.2,1) both}
+        h1{margin:0;font-size:2.4rem;background:linear-gradient(90deg,var(--b),var(--a),var(--p),var(--b));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 6s linear infinite}
+        .sub{margin:6px 0 0;color:var(--muted)}
+        .card{background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:22px 24px 24px;margin-bottom:24px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 10px 40px rgba(0,0,0,.35);opacity:0;animation:rise .8s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*.15s + .2s);transition:transform .3s,box-shadow .3s,border-color .3s}
+        .card:hover{transform:translateY(-4px);border-color:rgba(124,92,255,.6);box-shadow:0 18px 50px rgba(124,92,255,.25)}
+        h2{position:relative;margin:0 0 14px;padding-bottom:8px;font-size:1.25rem}
+        h2::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:40px;border-radius:3px;background:linear-gradient(90deg,var(--a),var(--b));transition:width .5s}
+        .card:hover h2::after{width:100%}
+        input{display:block;width:100%;margin:10px 0;padding:12px 14px;font:inherit;color:var(--text);background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:12px;outline:none;transition:border-color .25s,box-shadow .25s,transform .25s,background .25s}
+        input::placeholder{color:var(--muted)}
+        input:focus{border-color:var(--b);background:rgba(255,255,255,.1);transform:translateY(-2px) scale(1.01);box-shadow:0 0 0 4px rgba(0,212,255,.15),0 8px 20px rgba(0,212,255,.15)}
+        input:valid:not(:placeholder-shown):not(:focus){border-color:rgba(46,229,157,.6)}
+        input:invalid:not(:placeholder-shown):not(:focus){border-color:rgba(255,92,122,.7)}
+        .row{display:flex;gap:10px}.row input{margin:0}.row button{width:auto;margin:0;padding:0 22px}
+        button{position:relative;display:block;width:100%;margin:14px 0 0;padding:13px;font:inherit;font-weight:600;letter-spacing:.03em;color:#fff;border:0;border-radius:12px;cursor:pointer;overflow:hidden;background:linear-gradient(90deg,var(--a),var(--b));background-size:200% 100%;box-shadow:0 8px 22px rgba(124,92,255,.4);transition:transform .2s,box-shadow .3s,background-position .5s}
+        button::after{content:"";position:absolute;top:0;left:-120%;width:60%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg)}
+        button:hover{transform:translateY(-3px);background-position:100% 0;box-shadow:0 14px 30px rgba(0,212,255,.4)}
+        button:hover::after{animation:shine .8s}
+        button:active{transform:scale(.97)}
+        button.busy{pointer-events:none;color:transparent}
+        button.busy::before{content:"";position:absolute;top:50%;left:50%;width:20px;height:20px;margin:-10px 0 0 -10px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+        .result{max-height:0;opacity:0;overflow:hidden;padding:0 14px;margin-top:0;border-radius:12px;transition:max-height .4s,padding .4s,margin .4s,opacity .4s}
+        .result.show{max-height:320px;opacity:1;padding:14px;margin-top:16px;animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+        .result.ok{background:rgba(46,229,157,.12);border:1px solid var(--good)}
+        .result.bad{background:rgba(255,92,122,.12);border:1px solid var(--bad);animation:pop .45s cubic-bezier(.3,1.6,.5,1),shake .5s .1s}
+        .head{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.04em;margin-bottom:10px}
+        .ok .head{color:var(--good)}.bad .head{color:var(--bad)}
+        .av{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#fff;background:linear-gradient(135deg,var(--a),var(--p))}
+        .chips{display:flex;flex-wrap:wrap;gap:8px}
+        .chip{padding:6px 12px;border-radius:999px;font-size:.85rem;background:rgba(255,255,255,.12);opacity:0;animation:chip .4s forwards;animation-delay:calc(var(--c)*.08s + .15s)}
+        .chip b{color:var(--b);margin-right:5px}.chip.ok{background:rgba(46,229,157,.2)}.chip.bad{background:rgba(255,92,122,.2)}
+        .toast{position:fixed;left:50%;bottom:30px;padding:12px 22px;border-radius:999px;font-weight:600;background:rgba(30,28,60,.96);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.5);transform:translate(-50%,160%);transition:transform .5s cubic-bezier(.2,1.2,.3,1);z-index:10;max-width:90vw}
+        .toast.show{transform:translate(-50%,0)}.toast.ok{border-color:var(--good)}.toast.bad{border-color:var(--bad)}
+        @keyframes bgShift{0%,100%{background-position:0 50%}50%{background-position:100% 50%}}
+        @keyframes float{0%,100%{transform:none}33%{transform:translate(40px,-50px) scale(1.1)}66%{transform:translate(-30px,30px) scale(.95)}}
+        @keyframes flow{to{background-position:300% 0}}
+        @keyframes drop{from{opacity:0;transform:translateY(-30px)}}
+        @keyframes rise{from{opacity:0;transform:translateY(40px) scale(.96)}to{opacity:1;transform:none}}
+        @keyframes shine{to{left:140%}}@keyframes spin{to{transform:rotate(360deg)}}
+        @keyframes pop{0%{transform:scale(.85)}100%{transform:scale(1)}}
+        @keyframes shake{0%,100%{transform:none}20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+        @keyframes chip{from{opacity:0;transform:translateY(8px) scale(.8)}to{opacity:1;transform:none}}
+        @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}}
+    </style>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+<main>
+    <header><h1>The Room</h1><p class="sub">Register people, find them, verify them.</p></header>
+
+    <section class="card" style="--i:0">
+        <h2>Register</h2>
+        <form id="reg">
+            <input name="name" placeholder="Full name" required>
+            <input name="age" type="number" min="0" step="1" placeholder="Age" required>
+            <input name="best_friends" type="number" min="0" step="1" placeholder="How many friends" required>
+            <input name="best_friend" placeholder="Best friend's name" required>
+            <input name="mom_name" placeholder="Mom's name" required>
+            <button>Register</button>
+        </form>
+    </section>
+
+    <section class="card" style="--i:1">
+        <h2>Search</h2>
+        <div class="row"><input id="q" placeholder="Search name"><button id="go" type="button">Search</button></div>
+        <div id="result" class="result"></div>
+    </section>
+
+    <section class="card" style="--i:2">
+        <h2>Verify saved data</h2>
+        <form id="ver">
+            <input name="name" placeholder="Full name" required>
+            <input name="age" type="number" min="0" step="1" placeholder="Age (optional)">
+            <input name="mom_name" placeholder="Mom's name (optional)">
+            <button>Check</button>
+        </form>
+        <div id="verresult" class="result"></div>
+    </section>
+</main>
+<div id="toast" class="toast"></div>
+
+<script>
+    const $ = (id) => document.getElementById(id);
+    const clean = (s) => String(s).replace(/,/g, " ").replace(/\s+/g, " ").trim(); // commas would break room.txt
+
+    function toast(msg, kind) {
+        const t = $("toast");
+        t.textContent = msg; t.className = "toast show " + kind;
+        clearTimeout(t.timer); t.timer = setTimeout(() => (t.className = "toast"), 2800);
+    }
+    function show(el, kind, title, chips, initial) {
+        el.className = "result"; void el.offsetWidth; el.replaceChildren();
+        const head = document.createElement("div"); head.className = "head";
+        if (initial) { const av = document.createElement("span"); av.className = "av"; av.textContent = initial; head.appendChild(av); }
+        head.append(title); el.appendChild(head);
+        if (chips) {
+            const box = document.createElement("div"); box.className = "chips";
+            chips.forEach(([label, value, state], i) => {
+                const c = document.createElement("span"); c.className = "chip " + (state || ""); c.style.setProperty("--c", i);
+                const b = document.createElement("b"); b.textContent = label; c.append(b, value); box.appendChild(c);
+            });
+            el.appendChild(box);
+        }
+        el.className = "result show " + kind;
+    }
+    async function busy(btn, fn) {
+        btn.classList.add("busy");
+        try { await fn(); } catch (e) { toast("Can't reach the server - is it running?", "bad"); }
+        finally { btn.classList.remove("busy"); }
+    }
+    // Uses your existing /api/search. Line format: name,age,mom_name,best_friend,best_friends
+    async function lookup(name) {
+        const res = await fetch("/api/search?name=" + encodeURIComponent(name));
+        if (!res.ok) return null;
+        const [n, age, mom, bf, count] = (await res.text()).split(",");
+        return { n, age, mom, bf, count };
+    }
+
+    $("reg").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const f = e.target, d = Object.fromEntries(new FormData(f));
+        busy(f.querySelector("button"), async () => {
+            const body = {
+                name: clean(d.name), age: parseInt(d.age, 10), best_friends: parseInt(d.best_friends, 10),
+                best_friend: clean(d.best_friend), mom_name: clean(d.mom_name),
+            };
+            const res = await fetch("/api/register", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+            toast(res.ok ? "Saved successfully!" : "Something went wrong (" + res.status + ")", res.ok ? "ok" : "bad");
+            if (res.ok) f.reset();
+        });
+    });
+
+    async function doSearch() {
+        const name = clean($("q").value);
+        if (!name) return toast("Type a name to search", "bad");
+        busy($("go"), async () => {
+            const p = await lookup(name);
+            if (!p) return show($("result"), "bad", "OOPS NOT FOUND");
+            show($("result"), "ok", "FOUND: " + p.n, [["Age", p.age], ["Mom", p.mom], ["Best friend", p.bf], ["Friends", p.count]], p.n.charAt(0).toUpperCase());
+        });
+    }
+    $("go").addEventListener("click", doSearch);
+    $("q").addEventListener("keydown", (e) => { if (e.key === "Enter") doSearch(); });
+
+    $("ver").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const f = e.target, d = Object.fromEntries(new FormData(f));
+        busy(f.querySelector("button"), async () => {
+            const p = await lookup(clean(d.name));
+            if (!p) return show($("verresult"), "bad", "NO MATCH - name not saved");
+            const checks = [["Name", true]];
+            if (clean(d.age) !== "") checks.push(["Age", String(parseInt(d.age, 10)) === p.age]);
+            if (clean(d.mom_name) !== "") checks.push(["Mom", clean(d.mom_name).toLowerCase() === p.mom.toLowerCase()]);
+            const all = checks.every(([, ok]) => ok);
+            show($("verresult"), all ? "ok" : "bad", all ? "VERIFIED - data matches" : "MISMATCH",
+                checks.map(([l, ok]) => [ok ? "✓" : "✗", l, ok ? "ok" : "bad"]));
+        });
+    });
+</script>
+</body>
+</html>
